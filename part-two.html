@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dune: Part Two Recap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: mythic and darker than Part One, the prologue to a holy war.
+   IDEA: the same Imperial archive briefing, second volume, picking up in the deep desert.
+   PICTURE: the dusk desert again, now with worm riders and the shadow of what is coming.
+   COLOUR and TYPE: night-sand brown, dune gold, spice orange, Fremen blue leading. Cinzel titles, Figtree body.
+   LAYOUT: title sequence, previously, map of Arrakis, Paul's names, people, power shift, story, worm ride, glossary, before Part Three. */
+:root{color-scheme:dark;--bg:#140c09;--bg2:#1f130d;--sand:#e9c38a;--gold:#d79a4a;--spice:#f06a1f;--blue:#4fa6ff;--ink:#f3e6d3;--mute:#b9a48b;--line:#ffffff1a;--atr:#5fae7a;--hk:#e0533a;--emp:#d7b14a;--bg_:#b78ce0;--fre:#4fa6ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,5vw,52px);color:var(--sand);margin-bottom:14px}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}.alt{background:var(--bg2)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{max-width:68ch;color:var(--mute);margin:0 0 34px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}.rv.in{opacity:1;transform:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}@keyframes appear{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--spice));z-index:20;box-shadow:0 0 12px var(--blue)}
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:linear-gradient(#06070f 0%,#1c1030 34%,#6a2a2a 62%,#c05a26 78%,#2a140c 100%)}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.dune{animation:drift linear infinite}.d1{animation-duration:90s}.d2{animation-duration:60s}.d3{animation-duration:40s}
+.moon{animation:rise 6s ease-out both}@keyframes rise{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+.worm{animation:wtravel 20s linear 2s infinite;transform:translateX(-500px)}
+@keyframes wtravel{from{transform:translateX(-500px)}to{transform:translateX(2100px)}}
+.wback{transform-box:fill-box;transform-origin:50% 100%;animation:wrise 20s ease-in-out 2s infinite;transform:scaleY(0)}
+@keyframes wrise{0%,20%{transform:scaleY(0)}32%,80%{transform:scaleY(1)}92%,100%{transform:scaleY(0)}}
+.crawl{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 20px;z-index:2}
+.stack3{display:grid;max-width:920px}.stack3>*{grid-area:1/1}
+.yr{font-family:Cinzel,serif;color:var(--sand);font-size:clamp(16px,2vw,20px);letter-spacing:.3em;opacity:0;animation:fadeio 4.2s ease .6s forwards}
+@keyframes fadeio{0%{opacity:0}25%,70%{opacity:1}100%{opacity:0}}
+.quote{font-family:Cinzel,serif;font-size:clamp(20px,3vw,30px);color:var(--ink);opacity:0;animation:fadeio 5s ease 4.6s forwards}
+.title{opacity:0;animation:appear 3s ease 9.4s forwards}
+.title h1{font-size:clamp(56px,13vw,170px);font-weight:900;color:var(--sand);letter-spacing:.32em;margin-right:-.32em;text-shadow:0 0 60px #4fa6ff55;animation:track 5s cubic-bezier(.2,.7,.1,1) 9.4s both}
+@keyframes track{from{letter-spacing:.9em;margin-right:-.9em;filter:blur(10px)}to{letter-spacing:.32em;margin-right:-.32em;filter:none}}
+.title p{font-family:Cinzel,serif;font-size:clamp(17px,2.4vw,24px);color:var(--ink);margin:10px 0 0}
+.title small{display:block;color:var(--mute);font-size:15px;margin-top:14px;font-family:Figtree,sans-serif}
+.hbtn{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;opacity:0;animation:appear 1s ease 11s forwards;width:max-content;max-width:92vw}
+.hbtn a,.hbtn button{min-height:44px;padding:10px 20px;border-radius:40px;border:1px solid #ffffff40;background:#0006;backdrop-filter:blur(6px);color:var(--ink);text-decoration:none;font-size:15px;display:inline-flex;align-items:center}
+.hbtn a{background:var(--blue);border-color:var(--blue);color:#06101c;font-weight:700}
+</style>
+<div id="prog" aria-hidden="true"></div>
+<header class="hero" id="top">
+  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="m1" cx="40%" cy="40%"><stop offset="0" stop-color="#fff6e6"/><stop offset="1" stop-color="#d8b98e"/></radialGradient>
+      <radialGradient id="m2" cx="40%" cy="40%"><stop offset="0" stop-color="#f7e4c8"/><stop offset="1" stop-color="#b48c62"/></radialGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#ff9a50" stop-opacity=".5"/><stop offset="1" stop-color="#ff9a50" stop-opacity="0"/></radialGradient>
+      <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3a22"/><stop offset="1" stop-color="#341a10"/></linearGradient>
+      <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a85a2a"/><stop offset="1" stop-color="#421f10"/></linearGradient>
+      <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8904a"/><stop offset=".35" stop-color="#84421c"/><stop offset="1" stop-color="#1a0d07"/></linearGradient>
+    </defs>
+    <g fill="#fff" opacity=".6"><circle cx="200" cy="90" r="1.4"/><circle cx="420" cy="160" r="1"/><circle cx="640" cy="60" r="1.2"/><circle cx="900" cy="130" r="1"/><circle cx="1450" cy="80" r="1.4"/><circle cx="1500" cy="200" r="1"/><circle cx="80" cy="240" r="1"/></g>
+    <circle cx="800" cy="660" r="520" fill="url(#glow)"/>
+    <g class="moon"><circle cx="1180" cy="190" r="58" fill="url(#m1)" opacity=".95"/><circle cx="1290" cy="250" r="24" fill="url(#m2)" opacity=".9"/>
+      <g fill="#8a6a48" opacity=".55" transform="translate(1180 190)"><ellipse cx="2" cy="10" rx="16" ry="10"/><circle cx="-12" cy="0" r="7"/><circle cx="-16" cy="-8" r="4"/><circle cx="-8" cy="-9" r="4"/><path d="M16 12c14 4 18-8 26-6" stroke="#8a6a48" stroke-width="3" fill="none"/></g></g>
+    <g class="dune d1"><path id="p1" fill="url(#g1)" d="M0 600 C200 520 340 560 520 520 S860 470 1000 540 1360 520 1600 560 L1600 900 0 900Z"/><use href="#p1" x="1600"/></g>
+    <g class="dune d2"><path id="p2" fill="url(#g2)" d="M0 680 C180 620 300 650 480 600 S820 660 1000 610 1300 650 1600 640 L1600 900 0 900Z"/><use href="#p2" x="1600"/></g>
+    <g class="worm">
+      <ellipse cx="0" cy="712" rx="200" ry="16" fill="#d89050" opacity=".6"/>
+      <g class="wback">
+        <path d="M-170 716 Q0 540 170 716 L130 716 Q0 610 -130 716Z" fill="#3e2112"/>
+        <path d="M-170 716 Q0 540 170 716" fill="none" stroke="#e7a866" stroke-width="3" opacity=".5"/>
+        <path d="M-110 650l28 18M-62 612l20 26M-12 596l6 30M40 600l-8 28M88 626l-18 22" stroke="#22110a" stroke-width="5" stroke-linecap="round"/>
+        <g fill="#140a06"><path d="M-4 628l-5-30h12l-3 30z"/><circle cx="2" cy="590" r="7"/><path d="M-8 600l-26 22M10 604l22 16" stroke="#140a06" stroke-width="3"/><path d="M2 584c-14-4-26 2-40 10" stroke="#140a06" stroke-width="2" fill="none"/></g>
+      </g>
+    </g>
+    <g class="dune d3"><path id="p3" fill="url(#g3)" d="M0 770 C220 700 420 760 640 720 S1060 690 1240 750 1460 740 1600 760 L1600 900 0 900Z"/><use href="#p3" x="1600"/></g>
+  </svg>
+  <canvas id="dust"></canvas>
+  <div class="crawl"><div class="stack3">
+    <div class="yr">Previously, on Arrakis</div>
+    <div class="quote">The Duke's son has become a Fremen.<br>Soon he will become something far more dangerous.</div>
+    <div class="title"><h1>DUNE</h1><p>Part Two: the story so far</p><small>The full story of Part Two. No spoilers for Part Three.</small></div>
+  </div></div>
+  <div class="hbtn"><a href="#previously">Begin the briefing</a><button id="replay" type="button">Replay intro</button></div>
+</header>
+
+<style>
+nav.jump{position:sticky;top:0;z-index:10;background:#140c09e6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.jump .scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto;scrollbar-width:none}
+nav.jump a{flex:none;color:var(--mute);text-decoration:none;font-size:15px;padding:10px 14px;border-radius:30px;min-height:44px;display:flex;align-items:center}
+nav.jump a:hover,nav.jump a.on{color:#06101c;background:var(--sand)}
+</style>
+<nav class="jump"><div class="scroll">
+  <a href="#previously">Previously</a><a href="#map">Arrakis</a><a href="#names">Paul's names</a><a href="#people">Characters</a><a href="#power">Power shift</a><a href="#story">The story</a><a href="#ride">Worm ride</a><a href="#words">Glossary</a><a href="#next">Before Part Three</a>
+</div></nav>
+
+<style>
+.prev{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.pv{padding:18px 18px 16px;border-radius:16px;background:#00000038;border:1px solid var(--line);border-top:3px solid var(--c)}
+.pv b{display:block;font-family:Cinzel,serif;color:var(--c);font-size:18px;margin-bottom:6px}
+.pv span{font-size:15.5px}
+.plink{display:inline-flex;align-items:center;min-height:44px;margin-top:22px;color:var(--sand);font-weight:700}
+</style>
+<section class="band" id="previously"><div class="wrap">
+  <h2 class="rv">Previously, in Part One</h2>
+  <p class="lede rv">Five things to know before Part Two picks up, just minutes after Part One ends.</p>
+  <div class="prev" id="prevlist"></div>
+  <a class="plink rv" href="part-one.html">Open the full Part One briefing</a>
+</div></section>
+
+<style>
+.mapw{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.map{position:relative;aspect-ratio:8/5;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -30px #000}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:0;width:44px;height:44px;display:grid;place-items:center}
+.pin i{width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px #140c09,0 0 18px var(--c);position:relative}
+.pin i::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--c);animation:ping 2s ease-out infinite}
+@keyframes ping{from{transform:scale(.4);opacity:1}to{transform:scale(1.8);opacity:0}}
+.pin span{position:absolute;top:36px;white-space:nowrap;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 4px #000,0 0 10px #000}
+.pin[aria-pressed=true] i{transform:scale(1.4)}
+.minfo h3{font-size:clamp(28px,4vw,38px);color:var(--sand)}
+.minfo .who{color:var(--blue);font-weight:700;margin:8px 0 10px}
+.minfo p{margin:0}
+@media(max-width:800px){.mapw{grid-template-columns:minmax(0,1fr)}.pin span{display:none}}
+</style>
+<section class="band alt" id="map"><div class="wrap">
+  <h2 class="rv">The map of Arrakis</h2>
+  <p class="lede rv">Part Two moves from the north of the planet to the deep south and back. Tap a place.</p>
+  <div class="mapw">
+    <div class="map rv" id="mapbox"><svg viewBox="0 0 800 500" preserveAspectRatio="none" aria-hidden="true">
+      <defs><radialGradient id="ms" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#d8995a"/><stop offset=".7" stop-color="#9a5426"/><stop offset="1" stop-color="#4a2410"/></radialGradient></defs>
+      <rect width="800" height="500" fill="url(#ms)"/>
+      <g fill="none" stroke="#f3d3a0" stroke-opacity=".18" stroke-width="1.5">        <ellipse cx="420" cy="280" rx="360" ry="190"/><ellipse cx="420" cy="280" rx="290" ry="150"/><ellipse cx="420" cy="280" rx="220" ry="110"/><ellipse cx="420" cy="280" rx="150" ry="70"/><ellipse cx="420" cy="280" rx="80" ry="34"/>
+      </g>
+      <path d="M0 0h800v40c-120 20-260 26-400 20S120 30 0 50z" fill="#f3e6d3" opacity=".25"/>
+      <path d="M200 98c40-26 90-34 140-20s80 26 140 12 90-24 130-6" fill="none" stroke="#3a1c0c" stroke-width="16" stroke-linecap="round" opacity=".8"/>
+      <path d="M200 98c40-26 90-34 140-20s80 26 140 12 90-24 130-6" fill="none" stroke="#e2a868" stroke-width="3" stroke-dasharray="2 8" opacity=".7"/>
+      <g fill="#3a1c0c" opacity=".65"><path d="M250 180l18-24 22 10 10 18z"/><path d="M600 210l14-18 18 8 6 14z"/><path d="M140 300l16-20 18 10 8 14z"/><path d="M330 420l18-22 22 12 8 14z"/></g>
+      <g stroke="#f3e6d3" stroke-opacity=".5" fill="none"><path d="M760 36v34M752 46l8-10 8 10"/></g><text x="754" y="86" fill="#f3e6d3" fill-opacity=".7" font-size="14" font-family="Cinzel">N</text>
+    </svg></div>
+    <div class="minfo" id="minfo" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<style>
+.names{display:flex;flex-wrap:wrap;gap:0;align-items:stretch}
+.nm{flex:1 1 200px;position:relative;padding:22px 26px 22px 22px;border-left:1px solid var(--line)}
+.nm:first-child{border-left:0}
+.nm .n{font-family:Cinzel,serif;font-weight:900;font-size:clamp(24px,3vw,32px);color:var(--c);text-shadow:0 0 30px var(--c)}
+.nm .by{font-size:14px;color:var(--mute);margin:6px 0 8px}
+.nm p{margin:0;font-size:16px}
+.nm.rv{transition-delay:calc(var(--i)*.15s)}
+.nm::after{content:"";position:absolute;left:22px;right:26px;bottom:0;height:2px;background:linear-gradient(90deg,var(--c),transparent)}
+@media(max-width:700px){.nm{border-left:0;border-top:1px solid var(--line)}}
+</style>
+<section class="band" id="names"><div class="wrap">
+  <h2 class="rv">One man, five names</h2>
+  <p class="lede rv">Part Two is the story of Paul's names changing. Each new name is a step further from the boy from Caladan.</p>
+  <div class="names" id="namelist"></div>
+</div></section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters button{min-height:44px;padding:8px 16px;border-radius:30px;border:1px solid var(--line);background:transparent;font-size:15px;color:var(--mute)}
+.filters button[aria-pressed=true]{background:var(--sand);color:#1a0b04;border-color:var(--sand);font-weight:700}
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.ch{border-radius:18px;border:1px solid var(--line);background:#00000033;padding:18px;display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:start;animation:cardin .5s ease both;transition:transform .25s ease,border-color .25s,box-shadow .25s}
+.ch:hover{border-color:color-mix(in srgb,var(--c) 60%,transparent);box-shadow:0 18px 50px -20px var(--c)}
+@keyframes cardin{from{opacity:0;transform:translateY(12px)}}
+.ch .av{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;color:var(--c);background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--c) 30%,transparent),#0a0605 70%);border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 0 28px -8px var(--c),inset 0 0 20px #000a;position:relative;overflow:hidden}
+.ch .av::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 75%,color-mix(in srgb,var(--c) 50%,transparent) 88%,transparent);animation:spin 6s linear infinite;mix-blend-mode:screen;opacity:.6}
+.ch .av svg{width:58px;height:58px;position:relative;z-index:1;filter:drop-shadow(0 0 6px var(--c))}
+.ch .av svg *{stroke-dasharray:220;stroke-dashoffset:220;animation:draw 1.8s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.ch h3{font-size:19px;color:var(--ink)}
+.ch .a{font-size:14px;color:var(--mute);margin:2px 0 8px}
+.ch p{margin:0;font-size:15.5px;line-height:1.5}
+.ch .f{margin-top:10px;font-size:14px;font-weight:700;color:var(--c)}.ch .f.dead{color:#e0533a}
+.ch .new{display:inline-block;font-size:12px;font-weight:700;color:#06101c;background:var(--blue);border-radius:10px;padding:1px 8px;margin-left:6px;vertical-align:middle;font-family:Figtree,sans-serif}
+</style>
+<section class="band alt" id="people"><div class="wrap">
+  <h2 class="rv">The characters</h2>
+  <p class="lede rv">Returning faces and new arrivals, what they did in Part Two, and where each one stands at the end. Actor names are in small text.</p>
+  <div class="filters" id="filters" role="group" aria-label="Filter by faction"></div>
+  <div class="cast" id="cast"></div>
+</div></section>
+
+<style>
+.pwr{display:grid;gap:22px;max-width:980px}
+.pr{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:18px;align-items:center}
+.pr b{font-family:Cinzel,serif;color:var(--c);font-size:19px}
+.pr small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.track{position:relative;height:12px;border-radius:12px;background:#ffffff12}
+.track .bar{position:absolute;top:0;bottom:0;border-radius:12px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 25%,transparent),var(--c));transition:left 1.6s cubic-bezier(.3,.7,.2,1),width 1.6s cubic-bezier(.3,.7,.2,1)}
+.track .dot{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px #140c09,0 0 20px var(--c);transition:left 1.6s cubic-bezier(.3,.7,.2,1)}
+.track .ghost{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid var(--c);background:#140c09}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin:-6px 0 0 238px}
+.pwr .why{grid-column:2;font-size:15px;color:var(--ink);margin-top:-8px}
+@media(max-width:700px){.pr{grid-template-columns:minmax(0,1fr)}.scale{margin-left:0}.pwr .why{grid-column:1}}
+</style>
+<section class="band" id="power"><div class="wrap">
+  <h2 class="rv">How the power shifted</h2>
+  <p class="lede rv">The hollow ring marks where each side started Part Two, the solid dot where it ended. This is our own reading of the story, not an official ranking.</p>
+  <div class="scale rv"><span>Powerless</span><span>Rules the universe</span></div>
+  <div class="pwr" id="pwr"></div>
+</div></section>
+
+<style>
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.acts a{min-height:44px;display:flex;align-items:center;padding:8px 16px;border-radius:30px;border:1px solid var(--line);color:var(--mute);text-decoration:none;font-size:15px}
+.tl{position:relative;max-width:900px;margin:0 auto;padding-left:44px}
+.tl::before{content:"";position:absolute;left:14px;top:0;bottom:0;width:2px;background:linear-gradient(var(--blue),var(--sand),var(--spice),var(--hk),var(--blue),var(--emp))}
+.act{font-family:Cinzel,serif;font-size:clamp(24px,3.4vw,34px);color:var(--sand);margin:46px 0 14px;position:relative}
+.act::before{content:"";position:absolute;left:-38px;top:.25em;width:22px;height:22px;border-radius:50%;background:var(--bg2);border:3px solid var(--sand)}
+.ev{position:relative;margin:0 0 18px;padding:18px 20px;border-radius:16px;background:#00000038;border:1px solid var(--line)}
+.ev::before{content:"";position:absolute;left:-35px;top:24px;width:12px;height:12px;border-radius:50%;background:var(--c,var(--gold))}
+.ev h3{font-size:19px;font-family:Figtree,sans-serif;font-weight:700;color:var(--ink);margin-bottom:6px}
+.ev p{margin:0;font-size:16px}
+.ev .tag{display:inline-block;font-size:13px;color:var(--c,var(--gold));font-weight:700;margin-bottom:4px}
+.art{border-radius:18px;overflow:hidden;margin:4px 0 20px;border:1px solid var(--line);height:clamp(140px,24vw,210px);box-shadow:0 20px 50px -25px #000}
+.art svg{width:100%;height:100%;display:block}
+.art .loop{animation:drift 14s linear infinite}
+.art .fly{animation:fly 11s linear infinite}
+@keyframes fly{from{transform:translateX(-160px)}to{transform:translateX(960px)}}
+.art .flap{transform-box:fill-box;transform-origin:center;animation:flap .18s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleY(.25)}}
+.art .up{transform-box:fill-box;transform-origin:50% 100%;animation:up 6s ease-in-out infinite}
+@keyframes up{0%,15%{transform:scaleY(.05)}40%,75%{transform:scaleY(1)}95%,100%{transform:scaleY(.05)}}
+.art .boom{transform-box:fill-box;transform-origin:center;animation:boom 4s ease-out infinite;opacity:0;animation-delay:var(--d,0s)}
+@keyframes boom{0%,40%{opacity:0;transform:scale(.2)}50%{opacity:1}85%,100%{opacity:0;transform:scale(1.7)}}
+.art .spin{transform-box:fill-box;transform-origin:center;animation:spin var(--t,8s) linear infinite}
+.art .ripple{transform-box:fill-box;transform-origin:center;animation:ripple 2.6s ease-out infinite;animation-delay:var(--d,0s)}
+@keyframes ripple{from{transform:scale(.2);opacity:.9}to{transform:scale(1.8);opacity:0}}
+.art .bob{animation:bob 1.4s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+@keyframes bob{to{transform:translateY(-6px)}}
+.art .smoke{transform-box:fill-box;transform-origin:50% 100%;animation:smoke 4s ease-out infinite;animation-delay:var(--d,0s)}
+@keyframes smoke{from{transform:translateY(20px) scale(.6);opacity:.8}to{transform:translateY(-60px) scale(1.6);opacity:0}}
+.art .launch{animation:launch 3.5s ease-in infinite;animation-delay:var(--d,0s)}
+@keyframes launch{from{transform:translateY(60px);opacity:0}15%{opacity:1}to{transform:translateY(-240px);opacity:0}}
+.art .drip{animation:drip 2.2s ease-in infinite;animation-delay:var(--d,0s)}
+@keyframes drip{from{transform:translateY(-40px);opacity:0}20%{opacity:1}80%{opacity:1}to{transform:translateY(70px);opacity:0}}
+</style>
+<section class="band alt" id="story"><div class="wrap">
+  <h2 class="rv">The story, scene by scene</h2>
+  <p class="lede rv">The full plot of Part Two in order. Coloured dots show which side drives each moment.</p>
+  <div class="acts" id="actnav"></div>
+  <div class="tl" id="timeline"></div>
+</div></section>
+
+<style>
+.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,4vw,56px);align-items:center}
+.gfig{border-radius:20px;overflow:hidden;border:1px solid var(--line);height:clamp(220px,32vw,300px);background:#1a0e08}
+.gfig svg{width:100%;height:100%;display:block}
+.gctl{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 14px}
+.hookb{min-height:56px;padding:12px 30px;border-radius:40px;border:0;background:var(--blue);color:#06101c;font-weight:700;font-size:18px;box-shadow:0 10px 30px -10px var(--blue)}
+.hookb:active{transform:scale(.96)}
+.reset{min-height:56px;padding:12px 22px;border-radius:40px;border:1px solid var(--line);background:transparent;color:var(--mute)}
+.timing{position:relative;height:26px;border-radius:14px;background:#ffffff12;overflow:hidden}
+.timing .zone{position:absolute;top:0;bottom:0;background:#4fa6ff55;border-left:2px solid var(--blue);border-right:2px solid var(--blue)}
+.timing .needle{position:absolute;top:-2px;bottom:-2px;width:4px;margin-left:-2px;background:var(--sand);box-shadow:0 0 10px var(--sand)}
+.gmsg{min-height:3.2em;margin:12px 0 0;color:var(--sand);font-weight:500}
+.gfig .pulse{transform-box:fill-box;transform-origin:center;animation:ping 1.2s ease-out infinite}
+.hooks{display:flex;gap:8px;margin-top:10px}.hooks i{width:34px;height:8px;border-radius:6px;background:#ffffff1a}.hooks i.on{background:var(--blue);box-shadow:0 0 10px var(--blue)}
+@media(max-width:800px){.game{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="ride"><div class="wrap game">
+  <div class="rv">
+    <h2>Ride the worm</h2>
+    <p class="lede" style="margin-bottom:0">To become a full Fremen, Paul has to call a sandworm and climb on. It takes three maker hooks: the first catches a ring segment, the next two pry it open so sand gets in and the worm stays on the surface. Hit Plant hook when the needle is inside the blue zone. Each hook makes the zone smaller.</p>
+    <div class="gctl"><button class="hookb" id="hookb" type="button">Plant hook</button><button class="reset" id="rreset" type="button">Start again</button></div>
+    <div class="timing" aria-hidden="true"><div class="zone" id="zone"></div><div class="needle" id="needle"></div></div>
+    <div class="hooks" aria-hidden="true"><i></i><i></i><i></i></div>
+    <p class="gmsg" id="rmsg" aria-live="polite">The thumper is beating. The worm is coming. Get ready.</p>
+  </div>
+  <div class="gfig rv"><svg id="rsvg" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" aria-label="A Fremen rider climbing a giant sandworm"></svg></div>
+</div></section>
+
+<style>
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:4px 32px}
+.gl dt{font-family:Cinzel,serif;font-weight:700;color:var(--sand);font-size:19px;margin-top:18px}
+.gl dd{margin:4px 0 0;font-size:16px}
+.gsearch{width:100%;max-width:420px;min-height:48px;font:16px Figtree,sans-serif;padding:10px 16px;border-radius:30px;border:1px solid var(--line);background:#ffffff0d;color:var(--ink);margin-bottom:8px}
+.empty{color:var(--mute);margin-top:18px}
+</style>
+<section class="band alt" id="words"><div class="wrap">
+  <h2 class="rv">New words from Part Two</h2>
+  <p class="lede rv">The terms Part Two introduced, plus the ones that changed meaning.</p>
+  <input class="gsearch" id="gq" type="search" placeholder="Search terms like 'Water' or 'atomics'" aria-label="Search glossary">
+  <dl class="gl" id="gloss"></dl>
+</div></section>
+
+<style>
+#next{background:radial-gradient(ellipse at 50% 120%,#1d3a66 0%,var(--bg) 60%)}
+.rem{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:10px}
+.rm{padding:20px 22px;border-left:3px solid var(--blue);background:#00000040;border-radius:0 14px 14px 0}
+.rm b{display:block;color:var(--sand);font-size:18px;margin-bottom:4px}
+.rm span{font-size:16px}
+.end{text-align:center;margin-top:60px;font-family:Cinzel,serif}
+.end p{font-size:clamp(22px,3.4vw,34px);color:var(--sand);margin:0}
+.end small{display:block;color:var(--mute);font-family:Figtree,sans-serif;font-size:15px;margin-top:10px}
+</style>
+<section class="band" id="next"><div class="wrap">
+  <h2 class="rv">Where things stand as Part Three begins</h2>
+  <p class="lede rv">The universe has a new master, and it isn't the one the Bene Gesserit planned for.</p>
+  <div class="rem" id="rem"></div>
+  <div class="end rv"><p>The holy war has begun.</p><small>Dune: Part Three opens in UK cinemas on 18 December 2026, with preview screenings on 15 December.</small></div>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// dust
+const cv=$('#dust'),cx=cv.getContext('2d');let P=[],W=0,H=0;
+const size=()=>{W=cv.width=cv.clientWidth*devicePixelRatio;H=cv.height=cv.clientHeight*devicePixelRatio;P=Array.from({length:Math.min(220,Math.round(W/8))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.4,v:Math.random()*1.2+.3,o:Math.random()*.6+.2}))};
+const ro=new ResizeObserver(size);ro.observe(cv);
+const tick=()=>{cx.clearRect(0,0,W,H);for(const p of P){p.x-=p.v*devicePixelRatio;p.y+=Math.sin((p.x+p.y)/90)*.3;if(p.x<-5){p.x=W+5;p.y=Math.random()*H}cx.globalAlpha=p.o;cx.fillStyle='#f6c88a';cx.beginPath();cx.arc(p.x,p.y,p.r*devicePixelRatio,0,7);cx.fill()}if(!still)requestAnimationFrame(tick)};
+tick();
+$('#replay').addEventListener('click',()=>{const c=document.querySelector('.crawl');c.replaceWith(c.cloneNode(true))});
+
+// previously
+const prev=[
+ ['The trap','var(--emp)','The Emperor handed Arrakis to House Atreides, then secretly lent his Sardaukar to the Harkonnens to destroy them.'],
+ ['The Duke is dead','var(--hk)','Betrayed by Dr. Yueh, Leto died trying to kill the Baron with a poison tooth. Duncan Idaho died too.'],
+ ['Into the desert','var(--fre)','Paul and Jessica escaped into the deep desert. Everyone believes they are dead.'],
+ ['Among the Fremen','var(--fre)','Paul killed Jamis in a duel and was taken in by Stilgar\'s people. He finally met Chani, the girl from his dreams.'],
+ ['The visions','var(--spice)','The spice opened Paul\'s mind. He saw a holy war in his name, and Jessica is pregnant with a daughter.']];
+$('#prevlist').innerHTML=prev.map((p,i)=>`<div class="pv rv" style="--c:${p[1]};transition-delay:${i*.08}s"><b>${p[0]}</b><span>${p[2]}</span></div>`).join('');
+
+// map
+const places=[
+ {n:'Arrakeen',x:52,y:23,c:'var(--hk)',who:'The capital, now Harkonnen-held',t:'The old Atreides palace city. By the end of the film it\'s where the Emperor sets up camp, and where the final battle and duel take place.'},
+ {n:'The Shield Wall',x:40,y:15,c:'var(--emp)',who:'A wall of mountains guarding the north',t:'A huge rock range that shelters Arrakeen from storms and sandworms. In the finale, Paul uses the Atreides family atomics to blow a hole through it, so the worms and Fremen can pour in.'},
+ {n:'Sietch Tabr',x:33,y:40,c:'var(--fre)',who:'Stilgar\'s home cave',t:'A hidden Fremen community inside the rock where Paul and Jessica live for most of the film, until Feyd-Rautha\'s forces bomb it.'},
+ {n:'The spice fields',x:66,y:52,c:'var(--spice)',who:'The open desert where harvesters work',t:'Where Paul and the Fremen raid Harkonnen spice harvesters again and again, wrecking production and making the Baron furious.'},
+ {n:'The South',x:52,y:84,c:'var(--blue)',who:'Home of the fundamentalist Fremen',t:'Millions of devout Fremen who believe completely in the prophecy. Paul avoided going here because he foresaw the holy war starting with them. It\'s where he drinks the Water of Life and takes command.'}];
+let msel=0;
+const drawM=()=>{const box=$('#mapbox');box.querySelectorAll('.pin').forEach(p=>p.remove());box.insertAdjacentHTML('beforeend',places.map((p,i)=>`<button class="pin" type="button" data-i="${i}" aria-pressed="${i===msel}" aria-label="${p.n}" style="left:${p.x}%;top:${p.y}%;--c:${p.c}"><i></i><span>${p.n}</span></button>`).join(''));const p=places[msel];$('#minfo').innerHTML=`<h3>${p.n}</h3><div class="who">${p.who}</div><p>${p.t}</p>`};
+drawM();$('#mapbox').addEventListener('click',e=>{const b=e.target.closest('.pin');if(b){msel=+b.dataset.i;drawM()}});
+
+// names
+const names=[
+ ['Paul Atreides','var(--atr)','His birth name','The Duke\'s son. Officially dead after Part One.'],
+ ['Usul','var(--fre)','His private sietch name, given by Stilgar','It means "the base of the pillar", the strength at the bottom. Only his closest Fremen use it. It is Chani\'s name for him.'],
+ ['Muad\'Dib','var(--fre)','The name he picks for himself','A desert mouse that survives in the deep desert. Its shape is even seen on Arrakis\'s second moon. This becomes his public, legendary name.'],
+ ['Lisan al-Gaib','var(--bg_)','The Fremen messiah','The "Voice from the Outer World" of prophecy. Planted by the Bene Gesserit long ago. Stilgar believes it from the start; by the end, the South does too.'],
+ ['Kwisatz Haderach','var(--spice)','The Bene Gesserit\'s super-being','After the Water of Life Paul sees past and future at once. He is the one they bred for, but he is completely outside their control.']];
+$('#namelist').innerHTML=names.map((n,i)=>`<div class="nm rv" style="--c:${n[1]};--i:${i}"><div class="n">${n[0]}</div><div class="by">${n[2]}</div><p>${n[3]}</p></div>`).join('');
+
+// characters
+const F={atr:['Atreides','var(--atr)'],fre:['Fremen','var(--fre)'],bg:['Bene Gesserit','var(--bg_)'],hk:['Harkonnen','var(--hk)'],emp:['Empire','var(--emp)']};
+const EM={
+ paul:'<circle cx="32" cy="30" r="22" fill="currentColor" fill-opacity=".12"/><ellipse cx="34" cy="36" rx="11" ry="7" fill="currentColor" fill-opacity=".6"/><circle cx="23" cy="30" r="5" fill="currentColor" fill-opacity=".6"/><circle cx="20" cy="24" r="3"/><circle cx="26" cy="24" r="3"/><path d="M45 38c8 2 12-6 16-4"/>',
+ chani:'<path d="M5 34c4-7 19-7 23 0-4 7-19 7-23 0zM36 34c4-7 19-7 23 0-4 7-19 7-23 0z"/><circle cx="16.5" cy="34" r="4.5" fill="currentColor"/><circle cx="47.5" cy="34" r="4.5" fill="currentColor"/><path d="M8 21c8-7 40-7 48 0" opacity=".5"/>',
+ jessica:'<path d="M10 30c8-10 36-10 44 0-8 10-36 10-44 0z"/><circle cx="32" cy="30" r="6" fill="currentColor" fill-opacity=".7"/><path d="M32 44c5 7 7 10 7 13a7 7 0 0 1-14 0c0-3 2-6 7-13z" fill="currentColor" fill-opacity=".5"/>',
+ alia:'<circle cx="32" cy="32" r="22" opacity=".5"/><circle cx="32" cy="32" r="14" fill="currentColor" fill-opacity=".12"/><path d="M20 32c6-7 18-7 24 0-6 7-18 7-24 0z"/><circle cx="32" cy="32" r="3.5" fill="currentColor"/>',
+ stilgar:'<path d="M28 8c7 10 7 26 0 38-6-12-6-28 0-38z" fill="currentColor" fill-opacity=".3"/><path d="M21 46h14M28 46v11"/><path d="M48 26c4 5 5 8 5 10a5 5 0 0 1-10 0c0-2 1-5 5-10z" fill="currentColor"/>',
+ gurney:'<ellipse cx="24" cy="43" rx="12" ry="10" fill="currentColor" fill-opacity=".2"/><path d="M32 36l20-24M49 9l7 5M21 37l12 12M19 42l10 8"/><circle cx="24" cy="43" r="3" fill="currentColor"/>',
+ feyd:'<circle cx="32" cy="24" r="14" fill="#000"/><path d="M32 14v42" stroke-width="3"/><path d="M26 48h12" /><path d="M32 6l3 8h-6z" fill="currentColor"/>',
+ baron:'<circle cx="32" cy="22" r="13" fill="#000"/><path d="M23 58V30h18v28M18 58h28M27 30v-7h10v7" fill="currentColor" fill-opacity=".35"/>',
+ rabban:'<path d="M14 54l20-20"/><circle cx="42" cy="22" r="10" fill="currentColor" fill-opacity=".3"/><path d="M42 6v5M58 22h-5M42 38v-5M26 22h5M53 11l-3 3M53 33l-3-3M31 11l3 3"/>',
+ emperor:'<path d="M12 44l-3-23 13 10 10-17 10 17 13-10-3 23z" fill="currentColor" fill-opacity=".3"/><path d="M11 51h42"/><circle cx="32" cy="10" r="2.5" fill="currentColor"/>',
+ irulan:'<path d="M14 14h28l8 8v30H14z" fill="currentColor" fill-opacity=".12"/><path d="M20 26h20M20 33h22M20 40h14"/><path d="M58 6L38 44l-2 6 5-4L60 8z" fill="currentColor" fill-opacity=".4"/>',
+ mohiam:'<rect x="10" y="30" width="30" height="24" rx="3" fill="currentColor" fill-opacity=".15"/><path d="M10 37h30"/><path d="M56 8L40 26"/><circle cx="40" cy="26" r="2.5" fill="currentColor"/>',
+ margot:'<circle cx="32" cy="30" r="5" fill="currentColor"/><path d="M32 25c-4-10 8-10 0 0M37 30c10-4 10 8 0 0M32 35c4 10-8 10 0 0M27 30c-10 4-10-8 0 0" fill="currentColor" fill-opacity=".3"/><path d="M32 40v18M32 50l-6-4"/>',
+ ramallo:'<path d="M32 10c8 12 12 18 12 24a12 12 0 0 1-24 0c0-6 4-12 12-24z" fill="currentColor" fill-opacity=".35"/><path d="M14 54c6-3 12-3 18 0s12 3 18 0" />'};
+const cast=[
+ ['paul','Paul Atreides / Muad\'Dib','fre','Timothée Chalamet','Becomes a Fremen fighter, falls in love with Chani and leads devastating raids. Long afraid of the holy war he foresees, he finally drinks the Water of Life, goes south and claims the prophecy for himself.','Alive: defeats the Emperor and claims the throne',0,0],
+ ['chani','Chani','fre','Zendaya','A fierce Fremen fighter who teaches Paul the desert and loves him as Usul. She sees the prophecy as a tool of control by outsiders, and watches in horror as Paul embraces it.','Alive: refuses to bow and rides off alone on a worm',0,0],
+ ['jessica','Lady Jessica','bg','Rebecca Ferguson','Drinks the Water of Life and becomes the Fremen\'s Reverend Mother, gaining the memories of all who came before. She works tirelessly to spread the prophecy, especially in the South.','Alive: the power behind her son',0,0],
+ ['alia','Alia Atreides','bg','Anya Taylor-Joy (in Paul\'s visions)','Paul\'s unborn sister. Woken by the Water of Life while still in the womb, she talks with Jessica and already knows far too much.','Not yet born',0,1],
+ ['stilgar','Stilgar','fre','Javier Bardem','Leader of Sietch Tabr and Paul\'s greatest believer. Every time Paul denies being the messiah, Stilgar takes it as more proof.','Alive: Paul\'s right hand',0,0],
+ ['gurney','Gurney Halleck','atr','Josh Brolin','Turns up alive, working with spice smugglers. Reunited with Paul, he pushes hard for revenge and shows him where the Atreides atomics are hidden.','Alive: kills Rabban in the final battle',0,0],
+ ['feyd','Feyd-Rautha Harkonnen','hk','Austin Butler','The Baron\'s younger nephew: brilliant, sadistic and unpredictable. Wins a gladiator fight on his birthday, then takes over Arrakis and destroys Sietch Tabr. Chosen as the Emperor\'s champion in the final duel.','Dies: killed by Paul in single combat',1,1],
+ ['baron','Baron Vladimir Harkonnen','hk','Stellan Skarsgård','Loses control of Arrakis to Fremen raids, sidelines Rabban for Feyd, and is humiliated when the Emperor arrives.','Dies: killed by Paul, his own grandson',1,0],
+ ['rabban','Glossu Rabban','hk','Dave Bautista','Fails to stop the Fremen raids and is pushed aside in favour of Feyd.','Dies: killed by Gurney',1,0],
+ ['emperor','Emperor Shaddam IV','emp','Christopher Walken','Finally seen in person. Comes to Arrakis to end the Fremen problem himself and falls into Paul\'s trap.','Alive: defeated and forced to kneel',0,1],
+ ['irulan','Princess Irulan','emp','Florence Pugh','The Emperor\'s eldest daughter, trained by the Bene Gesserit. She keeps a journal and suspects her father\'s guilt in the Atreides massacre.','Alive: Paul demands her hand in marriage',0,1],
+ ['mohiam','Rev. Mother Mohiam','bg','Charlotte Rampling','The Emperor\'s Truthsayer. Watches the sisterhood\'s plan slip away as Paul becomes uncontrollable.','Alive: overpowered and silenced by Paul',0,0],
+ ['margot','Lady Margot Fenring','bg','Léa Seydoux','A Bene Gesserit sent to judge Feyd-Rautha and seduce him, to preserve his bloodline as a backup plan if Paul goes wrong.','Alive: reports her mission a success',0,1],
+ ['ramallo','The old Reverend Mother','fre','Giusi Merli','The dying Reverend Mother of Sietch Tabr. She passes her memories and role on to Jessica.','Dies: passes on her title',1,1]];
+let fsel='all';
+$('#filters').innerHTML=[['all','Everyone'],['new','New in Part Two'],...Object.entries(F).map(([k,v])=>[k,v[0]])].map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k==='all'}">${l}</button>`).join('');
+const drawC=()=>{$('#cast').innerHTML=cast.filter(c=>fsel==='all'||(fsel==='new'?c[7]:c[2]===fsel)).map(c=>`<article class="ch" style="--c:${F[c[2]][1]}"><div class="av" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${EM[c[0]]}</svg></div><div><h3>${c[1]}${c[7]?'<span class="new">New</span>':''}</h3><div class="a">${F[c[2]][0]} · ${c[3]}</div><p>${c[4]}</p><div class="f ${c[6]?'dead':''}">${c[5]}</div></div></article>`).join('')};
+drawC();$('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fsel=b.dataset.f;for(const x of $('#filters').children)x.setAttribute('aria-pressed',x===b);drawC()});
+
+// power shift
+const pw=[
+ ['Paul & the Fremen','var(--fre)',12,98,'From hunted refugees to masters of the Empire.'],
+ ['House Harkonnen','var(--hk)',70,4,'Baron, Rabban and Feyd all dead. Their house is finished.'],
+ ['The Emperor','var(--emp)',95,18,'Still alive, but kneeling. His throne is Paul\'s now.'],
+ ['Bene Gesserit','var(--bg_)',72,35,'Their messiah arrived and they can\'t control him. Margot\'s mission with Feyd is their backup.'],
+ ['The Great Houses','var(--atr)',60,50,'They refuse to accept Paul. That refusal is what starts the war.']];
+$('#pwr').innerHTML=pw.map(p=>`<div class="pr rv" style="--c:${p[1]}"><div><b>${p[0]}</b></div><div class="track" data-a="${p[2]}" data-b="${p[3]}"><div class="bar" style="left:${p[2]}%;width:0"></div><div class="ghost" style="left:${p[2]}%"></div><div class="dot" style="left:${p[2]}%"></div></div><div class="why">${p[4]}</div></div>`).join('');
+const po=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const t=e.target,a=+t.dataset.a,b=+t.dataset.b;setTimeout(()=>{t.querySelector('.dot').style.left=b+'%';const bar=t.querySelector('.bar');bar.style.left=Math.min(a,b)+'%';bar.style.width=Math.abs(b-a)+'%'},300);po.unobserve(t)}},{threshold:.6});
+document.querySelectorAll('.track').forEach(t=>po.observe(t));
+
+// story art
+const sv=(id,top,bot,body)=>`<svg viewBox="0 0 800 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bot}"/></linearGradient></defs><rect width="800" height="200" fill="url(#${id})"/>${body}</svg>`;
+const thopter=(c='#1a0d08')=>`<g><ellipse cx="0" cy="0" rx="26" ry="6" fill="${c}"/><path d="M26 0l12-3v6z" fill="${c}"/><g class="flap"><path d="M-14-3l-8-18h22l-4 18zM6-3l6-18h20l-18 18z" fill="${c}" opacity=".75"/></g></g>`;
+const fig=(x,y,s=1,c='#1a0b04')=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><circle cy="-30" r="5"/><path d="M-5-24h10l3 18h-16z"/><path d="M-3-6l-4 8h4l2-6 2 6h4l-4-8z"/></g>`;
+const worm=(x,y,s=1,rider=true,c='#3a1c0c')=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="up"><path d="M-130 0 Q0 -200 130 0 L96 0 Q0 -120 -96 0Z" fill="${c}"/><path d="M-84-58l22 16M-40-96l12 22M10-104l-4 24M56-80l-16 18" stroke="#1a0b04" stroke-width="5" stroke-linecap="round"/>${rider?fig(0,-98,1.1):''}</g></g>`;
+const ART=[
+ sv('a0','#f0a058','#8a3c18',`<path d="M0 130c140-20 300 8 460-6s240-12 340 0V200H0z" fill="#a8582a"/>
+  ${[0,1,2,3].map(i=>`<g class="bob" style="--d:${i*.3}s"><g transform="translate(${420+i*80} ${40+i%2*18})"><rect x="-6" y="-14" width="12" height="20" rx="3" fill="#1a0b04"/><circle cy="-20" r="5" fill="#1a0b04"/><path d="M-4 6l-2 10h12l-2-10" fill="#ffb060" opacity=".8"/></g></g>`).join('')}
+  <g fill="#3a1c0c"><path d="M60 160l30-60 40-14 30 30 30 44z"/><path d="M180 160l20-40 26-8 24 24 20 24z"/></g>
+  ${fig(110,108,1)}${fig(210,124,.9)}
+  <path d="M0 168c160-14 300 6 460-4s240-8 340 0V200H0z" fill="#6a2c12"/>`),
+ sv('a1','#0a0608','#1a0e0a',`<path d="M0 0h800v200H0z" fill="#120a08"/><path d="M60 200C60 60 200 20 400 20s340 40 340 180z" fill="#2a1810"/>
+  <ellipse cx="400" cy="160" rx="160" ry="22" fill="#4fa6ff" opacity=".85"/><ellipse cx="400" cy="160" rx="160" ry="22" fill="none" stroke="#bfe0ff" stroke-width="2" class="ripple"/><ellipse cx="400" cy="160" rx="120" ry="16" fill="none" stroke="#bfe0ff" stroke-width="2" class="ripple" style="--d:1.2s"/>
+  <ellipse cx="400" cy="130" rx="240" ry="80" fill="#4fa6ff" opacity=".12"/>
+  <g fill="#9fd0ff">${[0,1,2].map(i=>`<circle cx="${370+i*30}" cy="60" r="4" class="drip" style="--d:${i*.7}s"/>`).join('')}</g>
+  ${fig(250,170,1.2,'#05030a')}${fig(560,170,1.2,'#05030a')}`),
+ sv('a2','#f3b56a','#b8662c',`<circle cx="160" cy="60" r="30" fill="#fff0cf" opacity=".8"/>
+  <path d="M0 150c140-20 300 6 460-8s240-12 340 0V200H0z" fill="#9a5222"/>
+  ${worm(470,170,1.05,true)}
+  <g fill="#f3d3a0" opacity=".55">${[0,1,2,3,4].map(i=>`<circle cx="${350+i*55}" cy="170" r="${10+i%3*4}" class="ripple" style="--d:${i*.4}s"/>`).join('')}</g>
+  <path d="M0 176c160-14 300 6 460-4s240-8 340 0V200H0z" fill="#6e3616"/>`),
+ sv('a3','#e8e8e8','#9a9a9a',`<circle cx="400" cy="46" r="30" fill="#000"/>
+  <ellipse cx="400" cy="180" rx="380" ry="70" fill="#5a5a5a"/><ellipse cx="400" cy="178" rx="250" ry="36" fill="#cfcfcf"/>
+  <g fill="#202020">${Array.from({length:22},(_,i)=>`<circle cx="${40+i*34}" cy="${128+Math.abs(11-i)*2}" r="5"/>`).join('')}</g>
+  ${[0,1,2].map(i=>`<g transform="translate(${200+i*200} ${60+i%2*20})"><g class="boom" style="--d:${i*.8}s"><path d="M0-30l6 22 22-8-16 18 18 14-24-2-6 22-6-22-24 2 18-14-16-18 22 8z" fill="#111"/></g></g>`).join('')}
+  ${fig(370,180,1.1,'#000')}${fig(430,180,1.1,'#333')}`),
+ sv('a4','#3a1a14','#a0441c',`<g fill="#2a120a"><path d="M0 200V100l60-40 60 20 50-50 70 40 40 30v100z"/><path d="M500 200V90l70-30 60 30 60-40 110 50v100z"/></g>
+  ${[0,1,2,3].map(i=>`<circle cx="${120+i*160}" cy="110" r="30" fill="#4a3028" class="smoke" style="--d:${i*.9}s"/>`).join('')}
+  <circle cx="200" cy="120" r="30" fill="#ff7a30" class="boom"/><circle cx="600" cy="110" r="36" fill="#ffb060" class="boom" style="--d:1.4s"/>
+  <g class="fly" style="animation-duration:9s"><g transform="translate(0 40) scale(.8)">${thopter('#120804')}</g></g><g class="fly" style="animation-duration:12s;animation-delay:-4s"><g transform="translate(0 60) scale(.6)">${thopter('#120804')}</g></g>`),
+ sv('a5','#050a1a','#0d2a4a',`<g fill="#fff" opacity=".7">${Array.from({length:30},(_,i)=>`<circle cx="${(i*97)%800}" cy="${(i*53)%200}" r="${i%3?1:1.6}"/>`).join('')}</g>
+  <g transform="translate(400 100)"><g class="spin" style="--t:18s">${Array.from({length:12},(_,i)=>`<path d="M0 0 L${Math.cos(i*Math.PI/6)*300} ${Math.sin(i*Math.PI/6)*300}" stroke="#4fa6ff" stroke-opacity=".18" stroke-width="2"/>`).join('')}</g>
+  <circle r="70" fill="none" stroke="#4fa6ff" stroke-opacity=".4" class="ripple"/><circle r="70" fill="none" stroke="#4fa6ff" stroke-opacity=".4" class="ripple" style="--d:1.3s"/>
+  <path d="M-80 0c30-40 130-40 160 0-30 40-130 40-160 0z" fill="#0a1a30" stroke="#9fd0ff" stroke-width="2"/><circle r="24" fill="#4fa6ff"/><circle r="10" fill="#05101c"/></g>`),
+ sv('a6','#c4744a','#4a1e10',`<path d="M0 200V150h800v50z" fill="#2a120a"/><path d="M0 150c100-40 200-40 300-30h200c100-10 200-10 300 30z" fill="#3a1a0c"/>
+  <g fill="#1a0b04">${Array.from({length:60},(_,i)=>`<g class="bob" style="--d:${(i%7)*.2}s"><circle cx="${8+i*13.3}" cy="${158+(i%3)*12}" r="4"/><path d="M${6+i*13.3} ${152+(i%3)*12}l-2-8" stroke="#1a0b04" stroke-width="2"/></g>`).join('')}</g>
+  <path d="M330 120l20-40h100l20 40z" fill="#2a120a"/><ellipse cx="400" cy="60" rx="80" ry="60" fill="#ffd090" opacity=".18"/>${fig(400,82,1.3,'#0a0503')}`),
+ sv('a7','#6a3a2a','#2a120a',`<g fill="#3a1c0c"><path d="M0 120l80-50 60 30 40-20V200H0z"/><path d="M500 110l60-40 70 30 70-30 100 40V200H500z"/></g>
+  <g transform="translate(340 95)"><circle r="60" fill="#fff4d0" class="boom"/><circle r="40" fill="#ffb060" class="boom" style="--d:.3s"/></g>
+  <rect width="800" height="200" fill="#c48a5a" opacity=".22"/>
+  ${worm(200,200,.7,true,'#2a140a')}${worm(520,200,.85,true,'#2a140a')}${worm(720,200,.6,true,'#2a140a')}
+  <path d="M0 186c160-10 300 4 460-2s240-6 340 0V200H0z" fill="#1a0b06"/>`),
+ sv('a8','#0a0818','#2a1a3a',`<circle cx="640" cy="44" r="20" fill="#f3e2c4"/><circle cx="690" cy="66" r="9" fill="#e0c49a"/>
+  <g fill="#fff" opacity=".6"><circle cx="90" cy="30" r="1.4"/><circle cx="250" cy="22" r="1"/><circle cx="520" cy="18" r="1"/></g>
+  ${[0,1,2,3,4,5].map(i=>`<g transform="translate(${260+i*60} 180)"><g class="launch" style="--d:${i*.55}s"><path d="M0-10l4 10h-8z" fill="#e9c38a"/><path d="M0 0v40" stroke="#e9c38a" stroke-opacity=".35" stroke-width="3"/></g></g>`).join('')}
+  <path d="M0 160c140-20 300 4 460-6s240-8 340 0V200H0z" fill="#3a1e14"/>
+  ${worm(110,190,.45,true,'#1a0b06')}`)];
+const C={atr:'var(--atr)',hk:'var(--hk)',bg:'var(--bg_)',fre:'var(--fre)',emp:'var(--emp)',sp:'var(--spice)'};
+const L={atr:'Atreides',hk:'Harkonnen',bg:'Bene Gesserit',fre:'Fremen',emp:'Empire',sp:'The spice'};
+const story=[
+ ['Ambush in the desert',[
+  ['fre','Straight on from Part One','Stilgar\'s group leads Paul and Jessica toward Sietch Tabr. Harkonnen soldiers on jetpacks attack, and Paul fights alongside the Fremen, earning a little trust.'],
+  ['emp','Irulan\'s journal','On Kaitain, Princess Irulan writes privately that her father\'s reputation is at risk: the Great Houses may learn he helped destroy the Atreides.'],
+  ['fre','Not everyone is a believer','Many Fremen want the outsiders dead. Stilgar protects them because he is sure Paul is the Lisan al-Gaib.']]],
+ ['The Water of Life',[
+  ['fre','A dying Reverend Mother','Sietch Tabr\'s old Reverend Mother is dying and needs a successor. Jessica volunteers.'],
+  ['bg','Jessica drinks the poison','She drinks the Water of Life, a deadly liquid from a drowned young sandworm, and transforms it inside her body. She survives and becomes Reverend Mother, gaining the memories of every Reverend Mother before her.'],
+  ['bg','Alia wakes up','The poison also awakens Jessica\'s unborn daughter, Alia, who can now communicate with her. Together they set out to spread the prophecy, sending word to the believers in the South.']]],
+ ['Muad\'Dib rises',[
+  ['fre','Usul and Muad\'Dib','Paul is given his sietch name Usul and chooses Muad\'Dib for himself. Chani teaches him to live like a Fremen and they fall in love.'],
+  ['fre','Hitting the spice','Paul joins raid after raid on Harkonnen harvesters, crippling spice production. Rabban can\'t stop it.'],
+  ['atr','Gurney is alive','A raid hits a group of smugglers, and among them is Gurney Halleck. He and Paul reunite. Gurney wants revenge, and he knows where the hidden Atreides atomics are.'],
+  ['fre','The great worm','Paul passes the ultimate test: he calls and rides a sandworm, an enormous one. The Fremen are stunned. He is now one of them.']]],
+ ['Giedi Prime',[
+  ['hk','A new heir','Disgusted with Rabban, the Baron promotes his other nephew, Feyd-Rautha, and promises him Arrakis.'],
+  ['hk','The birthday games','Under Giedi Prime\'s black sun, Feyd fights three Atreides prisoners in the arena. One is secretly not drugged, but Feyd kills him anyway, and enjoys it.'],
+  ['bg','Margot\'s mission','Lady Margot Fenring seduces Feyd on Bene Gesserit orders, testing him and securing his bloodline. The sisterhood now has a Harkonnen backup in case Paul goes wrong.']]],
+ ['The fall of Sietch Tabr',[
+  ['hk','Feyd strikes','Feyd-Rautha takes command on Arrakis and attacks with overwhelming force. Sietch Tabr is bombed and many Fremen die.'],
+  ['fre','The choice','Paul has resisted going south, because in every vision the holy war begins there. With the north shattered, he decides he has no other choice. Chani begs him not to.']]],
+ ['Paul drinks',[
+  ['sp','Into the dark','In the South, Paul drinks the Water of Life. Men are not supposed to survive it, and he falls into a deathlike coma.'],
+  ['fre','Chani\'s tears','Chani is forced to wake him, and her tears mixed with the Water of Life on his lips bring him back.'],
+  ['bg','He sees everything','Paul now sees past, present and future. He learns Jessica is the Baron\'s daughter, which makes him a Harkonnen too. He sees the Emperor coming, and only one narrow path to victory: through the holy war.']]],
+ ['The war council',[
+  ['emp','The Emperor arrives','Furious at the chaos, the Emperor comes to Arrakis with his Sardaukar and summons the Baron.'],
+  ['fre','Paul takes the stage','At the war council of the southern Fremen, Paul announces himself as Duke Atreides and the Lisan al-Gaib. He reveals private details of the doubters\' lives that he could only know through prophecy. The crowd erupts.'],
+  ['fre','Chani turns away','Stilgar is overjoyed. Chani is horrified: the man she loves has become what she feared. Paul sends the Emperor a challenge.']]],
+ ['The battle of Arrakeen',[
+  ['atr','The atomics','Under cover of a sandstorm, Paul uses the Atreides family atomics to blow a gap in the Shield Wall.'],
+  ['fre','Riders on the storm','Fremen warriors charge through on the backs of giant sandworms and overrun the Emperor\'s camp.'],
+  ['atr','Gurney\'s revenge','Gurney finds Rabban and kills him.'],
+  ['hk','Grandfather','Paul walks in on the Baron, tells him he is his grandson, and stabs him to death.']]],
+ ['The duel and the holy war',[
+  ['emp','Kneel','With the Emperor captured, Paul challenges him for the throne. Shaddam names Feyd-Rautha as his champion.'],
+  ['atr','Knife to knife','Paul and Feyd fight a brutal duel. Paul is nearly killed, but wins and kills Feyd.'],
+  ['emp','A new Emperor','Paul demands Princess Irulan\'s hand in marriage. The Emperor kneels and kisses Paul\'s ring.'],
+  ['sp','Lead them to paradise','The Great Houses in orbit refuse to accept Paul. He orders the Fremen to take the war to them. Fleets launch into space and the holy war begins.'],
+  ['fre','Chani leaves','Chani refuses to kneel. She walks out alone, calls a sandworm and rides away into the desert.']]]];
+$('#actnav').innerHTML=story.map((a,i)=>`<a href="#act${i}">${a[0]}</a>`).join('');
+$('#timeline').innerHTML=story.map((a,i)=>`<h3 class="act rv" id="act${i}">${a[0]}</h3><div class="art rv">${ART[i]}</div>`+a[1].map(e=>`<div class="ev rv" style="--c:${C[e[0]]}"><span class="tag">${L[e[0]]}</span><h3>${e[1]}</h3><p>${e[2]}</p></div>`).join('')).join('');
+
+// ride the worm
+const R={hooks:0,over:false,t:0,zw:30,zx:50,dir:1};
+const drawR=()=>{const h=R.hooks,ok=R.over&&h>=3;const rx=ok?400:300+h*30,ry=ok?118:250-h*44;
+ $('#rsvg').innerHTML=`<defs><linearGradient id="rs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1630"/><stop offset=".55" stop-color="#c4743a"/><stop offset="1" stop-color="#e2a060"/></linearGradient></defs>
+ <rect width="800" height="300" fill="url(#rs)"/><circle cx="660" cy="64" r="22" fill="#f6e4c6"/><circle cx="700" cy="90" r="9" fill="#e6caa0"/>
+ <g transform="translate(400 300) scale(${.5+h*.18})"><path d="M-260 0 Q0 -380 260 0 L200 0 Q0 -250 -200 0Z" fill="#3a1c0c"/><path d="M-170-110l40 30M-80-190l20 40M20-210l-6 44M110-160l-30 34M190-90l-36 24" stroke="#1a0b04" stroke-width="8" stroke-linecap="round"/></g>
+ <path d="M0 262c160-12 320 6 480-4s220-8 320 0V300H0z" fill="#b06630"/>
+ <g transform="translate(120 262)"><path d="M0 0v-30" stroke="#1a0b04" stroke-width="5"/>${R.over?'':'<ellipse rx="26" ry="6" fill="none" stroke="#f0c48a" stroke-width="2" class="pulse"/>'}</g>
+ <g transform="translate(${rx} ${ry})" fill="#1a0b04"><circle cy="-30" r="6"/><path d="M-5-24h10l3 18h-16z"/><path d="M-3-6l-4 10h4l2-6 2 6h4l-4-10z"/>${h>0?`<path d="M5-18l26-30M-5-18l-26-30" stroke="#1a0b04" stroke-width="3"/>`:''}</g>
+ ${R.over&&!ok?'<text x="400" y="150" text-anchor="middle" fill="#fff" font-family="Cinzel" font-size="34">Thrown off!</text>':''}`;
+ document.querySelectorAll('.hooks i').forEach((x,i)=>x.classList.toggle('on',i<h));
+ const z=$('#zone');z.style.left=(R.zx-R.zw/2)+'%';z.style.width=R.zw+'%'};
+const rmsg=t=>$('#rmsg').textContent=t;
+let last=0;const loop=ts=>{const dt=Math.min(50,ts-(last||ts));last=ts;if(!R.over){R.t+=R.dir*dt*(.06+R.hooks*.025);if(R.t>100){R.t=100;R.dir=-1}if(R.t<0){R.t=0;R.dir=1}$('#needle').style.left=R.t+'%'}requestAnimationFrame(loop)};requestAnimationFrame(loop);
+$('#hookb').addEventListener('click',()=>{if(R.over)return;const inZ=Math.abs(R.t-R.zx)<=R.zw/2;
+ if(inZ){R.hooks++;if(R.hooks>=3){R.over=true;rmsg('The worm rises with you on top. Shai-Hulud accepts you. You are Fremen.')}else{R.zw-=9;R.zx=20+Math.random()*60;rmsg(R.hooks===1?'Hook in! The ring segment is caught. Now pry it open.':'Second hook! The segment opens. One more to climb up.')}}
+ else{R.over=true;rmsg('Missed the ring. You slide down the side of the worm. Hit Start again.')}
+ drawR()});
+$('#rreset').addEventListener('click',()=>{Object.assign(R,{hooks:0,over:false,zw:30,zx:50,t:0,dir:1});rmsg('The thumper is beating. The worm is coming. Get ready.');drawR()});
+drawR();
+
+// glossary
+const gloss=[
+ ['Water of Life','A deadly poison made from the bile of a young sandworm drowned in water. A Reverend Mother drinks it and transforms it; anyone else dies. Jessica survives it, then Paul, the first man to do so.'],
+ ['Reverend Mother','A Bene Gesserit, or Fremen spiritual leader, who has survived the spice agony and holds the memories of all her predecessors.'],
+ ['Usul','Paul\'s private name in the sietch: "the base of the pillar".'],
+ ['Muad\'Dib','The desert mouse, and the public name Paul chooses.'],
+ ['Sietch Tabr','Stilgar\'s cave community, destroyed in Feyd\'s attack.'],
+ ['Fedaykin','Elite Fremen death commandos, sworn to fight to the end.'],
+ ['Maker hooks','Long hooks used to catch a sandworm\'s ring segment and climb on. Prying the segment open keeps the worm on the surface.'],
+ ['The South','The southern hemisphere of Arrakis, home to millions of fundamentalist Fremen who believe completely in the prophecy.'],
+ ['Fundamentalists','Southern Fremen who take the Lisan al-Gaib prophecy literally. Paul\'s visions show the holy war starting with them.'],
+ ['Family atomics','Nuclear weapons kept by the Great Houses. Using them on people is forbidden by imperial law, but Paul aims them at the Shield Wall instead.'],
+ ['Shield Wall','The mountain range that shields Arrakeen. Paul blasts it open.'],
+ ['Truthsayer','A Reverend Mother who can tell when someone lies. Mohiam serves the Emperor this way.'],
+ ['Na-Baron','The heir to a Baron. The title Feyd-Rautha receives.'],
+ ['Kanly','A formal feud between Great Houses with strict rules. The Atreides-Harkonnen feud is kanly.'],
+ ['Holy war','The jihad Paul has foreseen since Part One: Fremen armies carrying his name across the stars. Part Two ends as it begins.'],
+ ['Desert power','Duke Leto\'s idea in Part One that the Fremen were the real power on Arrakis. Paul proves him right.']];
+const drawG=()=>{const q=$('#gq').value.trim().toLowerCase();const r=gloss.filter(g=>!q||(g[0]+g[1]).toLowerCase().includes(q));$('#gloss').innerHTML=r.length?r.map(g=>`<div><dt>${g[0]}</dt><dd>${g[1]}</dd></div>`).join(''):'<p class="empty">No term matches that. Try "worm" or "South".</p>'};
+drawG();$('#gq').addEventListener('input',drawG);
+
+// next
+const rem=[
+ ['Paul rules the universe','He controls the spice, the Fremen army and now the throne, through his marriage to Irulan.'],
+ ['The holy war has started','The Great Houses refused him, so Fremen fleets are heading out across the stars. It is exactly what Paul feared most.'],
+ ['Chani has walked away','She loves Usul, not the messiah. Paul\'s marriage to Irulan is political, but she won\'t bow.'],
+ ['The Harkonnens are gone','Baron, Rabban and Feyd are all dead, and Paul himself is half Harkonnen.'],
+ ['The Bene Gesserit lost control','Their Kwisatz Haderach serves no one. Their backup is the child Margot may carry, from Feyd\'s line.'],
+ ['Jessica and Alia','Jessica is the Fremen\'s Reverend Mother. Alia is still unborn, but already awake and aware.']];
+$('#rem').innerHTML=rem.map(r=>`<div class="rm rv"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');
+
+// progress, reveal, nav
+const pg=$('#prog');addEventListener('scroll',()=>{const h=document.documentElement;pg.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+if(!still&&matchMedia('(hover:hover)').matches){$('#cast').addEventListener('pointermove',e=>{const c=e.target.closest('.ch');if(!c)return;const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-3px)`});
+ $('#cast').addEventListener('pointerout',e=>{const c=e.target.closest('.ch');if(c&&!c.contains(e.relatedTarget))c.style.transform=''})}
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const links=[...document.querySelectorAll('nav.jump a')];
+const so=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){for(const l of links)l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id)}},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>so.observe(s));
+}
+</script>
+</body>
+</html>
